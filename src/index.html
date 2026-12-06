@@ -1,102 +1,71 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    {{> head title="Home" desc="Dashboard for my Australian PR journey: milestones, visa timeline, points and costs." canonical="https://brickie28.web.app/" }}
-  </head>
-  <body>
-    <div class="container">
-      {{> _header headerTitle="PR Journey Dashboard" }}
-      <div class="main-content" role="main" id="main">
-        <div class="card key-metrics">
-          <div class="key-metrics__item skeleton-item">
-            <div class="skeleton skeleton-header"></div>
-            <div class="skeleton skeleton-text"></div>
-            <div class="skeleton skeleton-text-short"></div>
-          </div>
-          <div class="key-metrics__item skeleton-item">
-            <div class="skeleton skeleton-header"></div>
-            <div class="skeleton skeleton-text"></div>
-            <div class="skeleton skeleton-text-short"></div>
-          </div>
-          <div class="key-metrics__item skeleton-item">
-            <div class="skeleton skeleton-header"></div>
-            <div class="skeleton skeleton-text"></div>
-            <div class="skeleton skeleton-text-short"></div>
-          </div>
-          <div class="key-metrics__item skeleton-item">
-            <div class="skeleton skeleton-header"></div>
-            <div class="skeleton skeleton-text"></div>
-            <div class="skeleton skeleton-text-short"></div>
-          </div>
-          <div class="key-metrics__item" style="display: none;">
-            <div class="key-metrics__header"><i class="fas fa-calendar-times" aria-hidden="true"></i> Days to Visa Expiry</div>
-            <div class="key-metrics__value" id="daysRemaining">0</div>
-            <div class="key-metrics__detail" id="visaStatus">Loading...</div>
-            <div class="key-metrics__progress"><div class="key-metrics__progress-fill" id="visaTimeProgress" style="background: var(--error-color);"></div></div>
-          </div>
-          <div class="key-metrics__item" style="display: none;">
-            <div class="key-metrics__header"><i class="fas fa-check-double" aria-hidden="true"></i> Points Status</div>
-            <div class="key-metrics__value" id="currentPoints">0</div>
-            <div class="key-metrics__detail" id="pointsTargetDisplay">Loading...</div>
-            <div class="key-metrics__progress"><div class="key-metrics__progress-fill" id="pointsProgress" style="background: var(--success-color);"></div></div>
-          </div>
-          <div class="key-metrics__item" style="display: none;">
-            <div class="key-metrics__header"><i class="fas fa-wallet" aria-hidden="true"></i> Investment</div>
-            <div class="key-metrics__value" id="totalSpentDisplay">$0</div>
-            <div class="key-metrics__detail" id="totalBudgetDisplay">Budget: $0</div>
-            <div class="key-metrics__progress"><div class="key-metrics__progress-fill" id="investmentProgress" style="background: var(--warning-color);"></div></div>
-          </div>
-          <div class="key-metrics__item" style="display: none;">
-            <div class="key-metrics__header"><i class="fas fa-flag-checkered" aria-hidden="true"></i> Next Milestone In</div>
-            <div class="key-metrics__value" id="nextMilestoneCountdown">0</div>
-            <div class="key-metrics__detail" id="nextMilestoneTitle">Loading...</div>
-            <div class="key-metrics__progress"><div class="key-metrics__progress-fill" id="milestoneProgress" style="background: var(--info-color);"></div></div>
-          </div>
-        </div>
-        <div class="dual-column-layout">
-          <div class="card">
-            <div class="card__header">
-              <span><i class="fas fa-calculator" aria-hidden="true"></i>PR Points Calculator</span>
-              <button id="resetDataBtn" class="reset-button" title="Reset to Default"><i class="fas fa-undo"></i></button>
-            </div>
-            <div id="points-breakdown" class="points-calculator">
-              <div class="points-calculator__item skeleton-item"><div class="skeleton skeleton-text-full"></div></div>
-              <div class="points-calculator__item skeleton-item"><div class="skeleton skeleton-text-full"></div></div>
-              <div class="points-calculator__item skeleton-item"><div class="skeleton skeleton-text-full"></div></div>
-            </div>
-            <div class="points-calculator__total"><strong>TOTAL POINTS</strong><span id="currentTotalPoints">0</span></div>
-          </div>
-          <div class="card">
-            <div class="card__header">
-              <span><i class="fas fa-dollar-sign" aria-hidden="true"></i>Investment Tracker</span>
-              <button id="resetDataBtn2" class="reset-button" title="Reset to Default"><i class="fas fa-undo"></i></button>
-            </div>
-            <div id="cost-tracker" class="cost-tracker">
-              <div class="cost-tracker__item skeleton-item"><div class="skeleton skeleton-text-full"></div></div>
-              <div class="cost-tracker__item skeleton-item"><div class="skeleton skeleton-text-full"></div></div>
-              <div class="cost-tracker__item skeleton-item"><div class="skeleton skeleton-text-full"></div></div>
-            </div>
-            <div class="cost-tracker__total"><strong>TOTAL SPENT</strong><span id="total_cost_spent">$0</span></div>
-          </div>
-        </div>
-        <div class="dual-column-layout">
-          <div class="card" id="alertsContainerCard">
-            <div class="card__header"><i class="fas fa-bullhorn" aria-hidden="true"></i>Status & Reminders</div>
-            <div id="alertsContainer"></div>
-          </div>
-          <div class="card">
-            <div class="card__header"><i class="fas fa-link" aria-hidden="true"></i>Key Resources</div>
-            <ul class="key-links">
-              <li class="key-links__item"><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing" target="_blank" rel="noopener noreferrer"><i class="fas fa-home"></i>The Department of Home Affairs</a></li>
-              <li class="key-links__item"><a href="https://www.tradesrecognitionaustralia.gov.au/programs-job-ready-program/guidelines" target="_blank" rel="noopener noreferrer"><i class="fas fa-tools"></i>TRA Job Ready Program</a></li>
-              <li class="key-links__item"><a href="https://migration.wa.gov.au/services/skilled-migration-western-australia" target="_blank" rel="noopener noreferrer"><i class="fas fa-map-marked-alt"></i>WA State Migration</a></li>
-              <li class="key-links__item"><a href="https://cricos.education.gov.au/Course/CourseDetails.aspx?CourseCode=108138G" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i>CRICOS Course Details</a></li>
-            </ul>
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Teaching portfolio of Rahul Gupta, a graduate teacher based in Perth, Western Australia.">
+  <link rel="canonical" href="https://r-gupta.web.app/">
+  <link rel="stylesheet" href="/style.css">
+  <title>Rahul Gupta | Teaching Portfolio</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <span class="mobile-page-title">Home</span>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-navigation" hidden>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav id="main-navigation" aria-label="Main navigation">
+        <a href="/" aria-current="page">Home</a>
+        <a href="/about">About</a>
+        <a href="/experience">Experience</a>
+        <a href="/classroom">Classroom practice</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="intro">
+      <div class="wrap hero-inner">
+        <img class="portrait" src="/images/profile_picture/profile_photo.png" alt="Rahul Gupta">
+        <div>
+          <p class="eyebrow">Graduate teacher · Perth, Western Australia</p>
+          <h1 id="intro">Rahul Gupta</h1>
+          <p class="lead">I aim to make learning clear, practical and accessible, with room for students to ask questions and grow in confidence.</p>
+          <div class="actions">
+            <a class="button" href="/experience">Explore my experience</a>
+            <a class="text-link" href="/contact">Get in touch <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
-    </div>
-    <div class="overlay" id="overlay"></div>
-    {{> _footer }}
-  </body>
+    </section>
+    <section class="wrap section" aria-labelledby="teaching-overview">
+      <h2 id="teaching-overview">Teaching and classroom practice</h2>
+      <div class="grid">
+        <article>
+          <h3>Teaching experience</h3>
+          <p>I work as a relief teacher in WA public schools across primary and secondary settings. My professional placements included Digital Technologies at Coodanup College and Mathematics at Comet Bay College.</p>
+          <a class="text-link" href="/experience">View my experience</a>
+        </article>
+        <article>
+          <h3>How I support learning</h3>
+          <p>I use clear instructions, practical tasks and checks for understanding to help students build confidence. See examples from my Year 7 lessons and reflections from supporting Years 7–12 Mathematics.</p>
+          <a class="text-link" href="/classroom">Explore classroom practice</a>
+        </article>
+      </div>
+    </section>
+    <section class="tinted" aria-labelledby="home-contact">
+      <div class="wrap section split">
+        <h2 id="home-contact">Work with me</h2>
+        <div>
+          <p>I’m based in Perth and open to relief and classroom teaching opportunities across year levels and learning areas.</p>
+          <a class="text-link" href="/contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">Rahul Gupta · Teaching portfolio</footer>
+  <script type="module" src="/navigation.js"></script>
+</body>
 </html>

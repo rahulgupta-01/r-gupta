@@ -2,12 +2,11 @@
   "name": "teaching-portfolio",
   "version": "1.0.0",
   "description": "Professional teaching portfolio.",
-  "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "node generate-sitemap.js && vite build",
-    "generate-sitemap": "node generate-sitemap.js"
+    "dev": "vite --configLoader native",
+    "build": "vite build --configLoader native",
+    "preview": "vite preview --configLoader native"
   },
   "keywords": [
     "firebase",

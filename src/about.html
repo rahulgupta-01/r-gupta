@@ -1,62 +1,77 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-AU">
 <head>
-    {{> head title="About Me" desc="About Rahul Gupta and my background, goals, and profile." canonical="https://brickie28.web.app/about" }}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Qualifications, registration and teaching interests of Rahul Gupta.">
+  <link rel="canonical" href="https://r-gupta.web.app/about">
+  <link rel="stylesheet" href="/style.css">
+  <title>About | Rahul Gupta</title>
 </head>
 <body>
-    <div class="container">
-        {{> _header headerTitle="About Me" }}
-
-        <div class="main-content" role="main" id="main">
-            <div class="card">
-                <div class="profile">
-                    <div class="profile__picture-container">
-                        <img loading="lazy" src="/images/profile_picture/profile_photo.jpg" alt="Rahul Gupta" class="profile__picture">
-                    </div>
-                    <div class="profile__info">
-                        <div class="profile__header">
-                            <h2 class="profile__name">Rahul Gupta</h2>
-                            <p class="profile__job-title">
-                                IT Graduate | Systems & Network Administration | Infrastructure & Security | Active Directory | M365 | Networking | IT Support | Green IT & Sustainable Tech
-                            </p>
-                            <p class="profile__location">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span><a href="https://maps.app.goo.gl/wVu2qhnMV7RnHy5g7" target="_blank" rel="noopener noreferrer">Port Kennedy, WA 6172</a></span>
-                            </p>
-                        </div>
-
-                        <div class="profile__summary-item">
-                            <i class="fas fa-graduation-cap"></i>
-                            <div class="profile__summary-content">
-                                <h4>Education: Bachelor of Information Technology</h4>
-                                <p>Griffith University, Gold Coast (Graduated Nov 2024)</p>
-                            </div>
-                        </div>
-                        <div class="profile__summary-item">
-                            <i class="fas fa-cogs"></i>
-                            <div class="profile__summary-content">
-                                <h4>Key IT Skills & Experience</h4>
-                                <p>Internship at Sunshine Coast Council (Infrastructure Delivery)</p>
-                                <ul>
-                                    <li>Microsoft 365, Active Directory, Azure</li>
-                                    <li>RemedyForce ITSM, ITIL-based support</li>
-                                    <li>Hands-on support: Windows, iOS, Printers, Mobile Devices</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="profile__summary-item">
-                            <i class="fas fa-briefcase"></i>
-                            <div class="profile__summary-content">
-                                <h4>Adaptability & Leadership</h4>
-                                <p>Diverse work history including roles as an OSHC Educator and a Shift Runner at Domino's, demonstrating management and problem-solving skills.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <span class="mobile-page-title">About</span>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-navigation" hidden>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav id="main-navigation" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/about" aria-current="page">About</a>
+        <a href="/experience">Experience</a>
+        <a href="/classroom">Classroom practice</a>
+        <a href="/contact">Contact</a>
+      </nav>
     </div>
-    <div class="overlay" id="overlay"></div>
-    {{> _footer }}
+  </header>
+  <main id="main" class="inner-page">
+    <section id="about" class="wrap section about-intro" aria-labelledby="about-title">
+      <div class="about-heading">
+        <h1 id="about-title">About me</h1>
+      </div>
+      <img class="portrait about-portrait" src="/images/profile_picture/profile_photo.png" alt="Rahul Gupta">
+      <div class="about-summary">
+        <p class="lead">I’m Rahul Gupta, a graduate teacher working across primary and secondary settings in Western Australia.</p>
+        <p>I work as a relief teacher in WA public schools. I hold provisional registration with the Teacher Registration Board of Western Australia and a current WA Working with Children Check.</p>
+        <a class="text-link" href="/experience">See my teaching experience</a>
+      </div>
+    </section>
+    <section class="tinted" aria-labelledby="qualifications-title">
+      <div class="wrap section">
+        <h2 id="qualifications-title">Qualifications</h2>
+        <div class="grid">
+          <article>
+            <p class="eyebrow">Southern Cross University · October 2026</p>
+            <h3>Graduate Diploma of Teaching (Secondary)</h3>
+            <p>I completed professional placements in Digital Technologies at Coodanup College and Mathematics at Comet Bay College.</p>
+          </article>
+          <article>
+            <p class="eyebrow">Griffith University · November 2024</p>
+            <h3>Bachelor of Information Technology</h3>
+            <p>I specialised in Networks and Security and gained practical IT experience through an infrastructure internship at Sunshine Coast Council.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section split" aria-labelledby="interests-title">
+      <h2 id="interests-title">Teaching interests</h2>
+      <div>
+        <p>I’m particularly interested in teaching mathematics and helping students build confidence by breaking unfamiliar problems into manageable steps. I also enjoy the practical side of Digital Technologies and am open to teaching across year levels and learning areas.</p>
+        <a class="text-link" href="/classroom">Explore my classroom practice</a>
+      </div>
+    </section>
+    <section class="tinted" aria-labelledby="languages-title">
+      <div class="wrap section split">
+        <h2 id="languages-title">Languages and inclusive communication</h2>
+        <div>
+          <p>Learning English as an additional language shaped how I communicate with students. I use clear language, allow time for questions and check understanding before moving on.</p>
+          <p>I have full professional proficiency in English and native or bilingual proficiency in Hindi, Punjabi and Urdu.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">Rahul Gupta · Teaching portfolio</footer>
+  <script type="module" src="/navigation.js"></script>
 </body>
 </html>
