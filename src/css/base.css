@@ -1,0 +1,270 @@
+@font-face {
+  font-family: Montserrat;
+  src: url("../assets/fonts/montserrat/Montserrat-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  color: #172b25;
+  background: #fbf9f3;
+  font: clamp(.9rem, .84rem + .2vw, .96rem)/1.65 system-ui, sans-serif;
+  --accent: #235540;
+  --line: #cfd7ce;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: .22em;
+}
+
+a:hover {
+  text-decoration-thickness: .14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #a24824;
+  outline-offset: 5px;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+h1, h2, h3 {
+  line-height: 1.1;
+  margin: 0 0 .9rem;
+}
+
+h1, h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: clamp(3.75rem, 7.2vw, 7.5rem);
+  letter-spacing: -.065em;
+}
+
+h2 {
+  font-size: clamp(2.25rem, 4vw, 3.3rem);
+  letter-spacing: -.035em;
+}
+
+h3 {
+  font-size: 1.32rem;
+}
+
+.wrap {
+  width: min(68rem, calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 2;
+  background: white;
+  padding: .5rem 1rem;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.actions {
+  gap: .55rem 1.4rem;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-family: Montserrat, sans-serif;
+  font-weight: 600;
+  font-size: .82rem;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+}
+
+.lead {
+  max-width: 37ch;
+  font-size: clamp(1.13rem, 2.4vw, 1.42rem);
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  align-self: start;
+}
+
+.button {
+  display: inline-block;
+  padding: .68rem 1rem;
+  background: var(--accent);
+  color: white;
+  border-radius: .3rem;
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.button:hover {
+  background: #173c2c;
+}
+
+.text-link {
+  font-weight: 650;
+}
+
+.section {
+  padding-block: clamp(2.6rem, 4.8vw, 4.9rem);
+}
+
+.split, .grid {
+  display: grid;
+  gap: 1rem 2rem;
+}
+
+.split {
+  grid-template-columns: 1fr 1.5fr;
+}
+
+.grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid article {
+  border: 1px solid var(--line);
+  padding: 1.45rem;
+  background: #fffdf8;
+  border-radius: .4rem;
+}
+
+.grid p:last-child, .split p:last-child {
+  margin-bottom: 0;
+}
+
+.tinted {
+  background: #f0eee5;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.inner-page h1 {
+  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+  letter-spacing: -.045em;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 740px) {
+  .wrap {
+    width: calc(100% - 2rem);
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 8vw, 4rem);
+  }
+
+  .inner-page h1 {
+    font-size: clamp(2.3rem, 6.8vw, 3.25rem);
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 4.8vw, 2.5rem);
+  }
+
+  .section {
+    padding-block: 2rem;
+  }
+
+  .split, .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .split {
+    gap: .5rem;
+  }
+
+  .grid article {
+    padding: 1rem;
+  }
+
+  .portrait {
+    width: min(100%, 19rem);
+    justify-self: center;
+  }
+}
+
+.back-to-top {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+.back-to-top:not([hidden]) {
+  display: grid;
+  place-items: center;
+}
+
+.back-to-top::before {
+  content: "";
+  width: .65rem;
+  height: .65rem;
+  border: solid currentColor;
+  border-width: 2px 0 0 2px;
+  transform: translateY(2px) rotate(45deg);
+}
+
+.back-to-top:hover {
+  background: #173c2c;
+}
+
+.back-to-top:focus-visible {
+  outline: 3px solid #a24824;
+  outline-offset: 3px;
+}
+
+.back-to-top {
+  min-width: 44px;
+  min-height: 44px;
+}

@@ -1,0 +1,151 @@
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner, nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.header-inner {
+  justify-content: center;
+  gap: .65rem 2rem;
+  padding-block: 1.1rem;
+}
+
+nav {
+  gap: .55rem 1.4rem;
+}
+
+nav {
+  font-size: 1.1rem;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  padding-block: 1.15rem;
+  font-size: 1rem;
+  text-align: center;
+}
+
+nav a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (max-width: 740px) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0;
+    padding-block: .55rem;
+  }
+
+  .mobile-page-title {
+    font: 600 1.14rem/1.25 Montserrat, sans-serif;
+  }
+
+  nav {
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-top: .35rem;
+    padding-top: .25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: .45rem;
+  }
+}
+
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 740px) {
+  .menu-toggle:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: .35rem;
+    cursor: pointer;
+  }
+
+  .menu-toggle:focus-visible {
+    outline: 3px solid #a24824;
+    outline-offset: 3px;
+  }
+
+  .menu-icon {
+    position: relative;
+    width: 1.15rem;
+    height: 2px;
+    background: currentColor;
+  }
+
+  .menu-icon::before, .menu-icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+  }
+
+  .menu-icon::before {
+    transform: translateY(-5px);
+  }
+
+  .menu-icon::after {
+    transform: translateY(5px);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-icon {
+    background: transparent;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-icon::before {
+    transform: rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-icon::after {
+    transform: rotate(-45deg);
+  }
+
+  .menu-toggle[aria-expanded="false"] + .navigation-ready {
+    display: none;
+  }
+}
+
+.mobile-page-title {
+  display: none;
+}
+
+@media (max-width: 740px) {
+  .mobile-page-title {
+    display: block;
+  }
+}
+
+.menu-toggle:not([hidden]) {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+@media (max-width: 740px) {
+  nav a {
+    min-height: 44px;
+  }
+}
