@@ -1,0 +1,15 @@
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <span class="mobile-page-title">{{pageTitle}}</span>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-navigation" hidden>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav id="main-navigation" aria-label="Main navigation">
+        <a href="/"{{#if home}} aria-current="page"{{/if}}>Home</a>
+        <a href="/about"{{#if about}} aria-current="page"{{/if}}>About</a>
+        <a href="/experience"{{#if experience}} aria-current="page"{{/if}}>Experience</a>
+        <a href="/classroom"{{#if classroom}} aria-current="page"{{/if}}>Classroom practice</a>
+        <a href="/contact"{{#if contact}} aria-current="page"{{/if}}>Contact</a>
+      </nav>
+    </div>
+  </header>

@@ -10,21 +10,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <span class="mobile-page-title">Experience</span>
-      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-navigation" hidden>
-        <span class="menu-icon" aria-hidden="true"></span>
-      </button>
-      <nav id="main-navigation" aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="/about">About</a>
-        <a href="/experience" aria-current="page">Experience</a>
-        <a href="/classroom">Classroom practice</a>
-        <a href="/contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+  {{> header pageTitle="Experience" experience=true }}
   <main id="main" class="inner-page">
     <section class="tinted" aria-labelledby="experience-title">
       <div class="wrap section">
@@ -82,7 +68,7 @@
       </div>
     </section>
   </main>
-  <footer class="wrap footer">Rahul Gupta · Teaching portfolio</footer>
-  <script type="module" src="/navigation.js"></script>
+  {{> footer }}
+  <script type="module" src="/js/navigation.js"></script>
 </body>
 </html>
