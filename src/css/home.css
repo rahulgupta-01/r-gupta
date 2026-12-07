@@ -1,61 +1,72 @@
 .hero {
-  background: #e6eee3;
+  background: #f8f0e4 url('../images/port-kennedy-coast.jpg') center / cover no-repeat;
   border-bottom: 1px solid var(--line);
 }
 
 .hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(15rem, 25rem);
-  align-items: start;
-  gap: clamp(2rem, 4.8vw, 5rem);
   padding-block: clamp(3rem, 5.6vw, 6rem) clamp(2rem, 3vw, 4rem);
+  text-align: center;
 }
 
-@media (max-width: 960px) {
-  .hero-inner {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    gap: 1.75rem;
-  }
+.hero-inner .lead {
+  margin-inline: auto;
+}
+
+.hero-inner .actions {
+  justify-content: center;
+}
+
+.hero-location-mobile {
+  display: none;
 }
 
 @media (max-width: 740px) {
+  .hero-location-desktop {
+    display: none;
+  }
+
+  .hero-location-mobile {
+    display: block;
+    font-size: clamp(.65rem, 2.8vw, .82rem);
+    letter-spacing: .055em;
+  }
+
+  .hero {
+    position: relative;
+    background: #f8f0e4;
+  }
+
+  .hero::before,
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    width: 32%;
+    pointer-events: none;
+    background: url('../images/port-kennedy-coast-mobile.jpg') left center / auto 100% no-repeat;
+  }
+
+  .hero::before {
+    left: 0;
+    mask-image: linear-gradient(to right, black, transparent 88%);
+  }
+
+  .hero::after {
+    right: 0;
+    background-position: right center;
+    mask-image: linear-gradient(to left, black, transparent 88%);
+  }
+
   .hero-inner {
+    position: relative;
+    z-index: 1;
+    width: min(78%, 32rem);
     padding-block: 2rem;
   }
-
-  .hero-inner {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .hero-inner {
-    gap: 1.25rem;
-  }
 }
 
-.hero-inner > .portrait {
-  grid-area: 1 / 2;
-}
-
-.hero-inner > div {
-  grid-area: 1 / 1;
-}
-
-@media (max-width: 740px) {
-  .hero-inner > .portrait, .hero-inner > div {
-    grid-area: auto;
-  }
-}
-
-@media (max-width: 740px) {
-  .hero-inner > div {
-    text-align: center;
-  }
-
+@media (max-width: 420px) {
   .hero-inner .actions {
-    justify-content: center;
-  }
-
-  .hero-inner .lead {
-    margin-inline: auto;
+    flex-direction: column;
   }
 }

@@ -12,13 +12,12 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  {{> header pageTitle="Home" home=true }}
-  <main id="main">
+  {{> header home=true }}
+  <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="intro">
       <div class="wrap hero-inner">
-        <img class="portrait" src="/images/profile_picture/profile_photo.png" alt="Rahul Gupta">
         <div>
-          <p class="eyebrow">Graduate teacher · Perth, Western Australia</p>
+          <p class="eyebrow"><span class="hero-location-desktop">Graduate teacher · Perth, Western Australia</span><span class="hero-location-mobile">Graduate teacher · Perth<br>Western Australia</span></p>
           <h1 id="intro">Rahul Gupta</h1>
           <p class="lead">I aim to make learning clear, practical and accessible, with room for students to ask questions and grow in confidence.</p>
           <div class="actions">
@@ -33,7 +32,7 @@
       <div class="grid">
         <article>
           <h3>Teaching experience</h3>
-          <p>I work as a relief teacher in WA public schools across primary and secondary settings. My professional placements included Digital Technologies at Coodanup College and Mathematics at Comet Bay College.</p>
+          <p>I teach in WA public primary schools as a relief teacher. My secondary placements covered Technologies at Coodanup College and Mathematics at Comet Bay College.</p>
           <a class="text-link" href="/experience">View my experience</a>
         </article>
         <article>

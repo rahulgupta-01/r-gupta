@@ -32,10 +32,6 @@
   gap: .8rem;
 }
 
-.contact-grid--social {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 .contact-card {
   display: flex;
   align-items: center;
@@ -60,7 +56,7 @@ a.contact-card, .contact-card__link {
   min-width: 0;
 }
 
-.contact-card:hover, .contact-card:focus-within {
+.contact-card:focus-within {
   border-color: #859c8b;
   background: #eaf0e7;
 }
@@ -97,19 +93,26 @@ a.contact-card, .contact-card__link {
   cursor: pointer;
 }
 
-.copy-button:hover {
+@media (hover: hover) {
+  .contact-card:hover {
+    border-color: #859c8b;
+    background: #eaf0e7;
+  }
+
+  .copy-button:hover {
+    background: #e5ede1;
+  }
+}
+
+.contact-card:has(.contact-card__link:active),
+a.contact-card:active,
+.copy-button:active {
   background: #dce7d9;
 }
 
 .copy-button:focus-visible {
   outline: 3px solid #a24824;
   outline-offset: 3px;
-}
-
-@media (max-width: 960px) {
-  .contact-grid--social {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 740px) {
@@ -157,8 +160,23 @@ a.contact-card, .contact-card__link {
   min-height: 44px;
 }
 
-@media (max-width: 740px) {
-  .contact > .wrap {
-    width: calc(100% - 2rem);
-  }
+
+.contact-card__icon {
+  width: 1em;
+  height: 1em;
+}
+
+.copy-icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+}
+
+.copy-icon--check,
+.is-copied .copy-icon--copy {
+  display: none;
+}
+
+.is-copied .copy-icon--check {
+  display: inline;
 }

@@ -26,7 +26,23 @@ a {
   text-underline-offset: .22em;
 }
 
-a:hover {
+@media (hover: hover) {
+  a:hover {
+    text-decoration-thickness: .14em;
+  }
+
+  main a:not(.button):hover {
+    color: var(--accent);
+  }
+
+  .button:hover,
+  .back-to-top:hover {
+    background-color: #1c4735;
+  }
+}
+
+main a:not(.button):active {
+  color: #173c2c;
   text-decoration-thickness: .14em;
 }
 
@@ -72,7 +88,7 @@ h3 {
   position: absolute;
   left: 1rem;
   top: -5rem;
-  z-index: 2;
+  z-index: 4;
   background: white;
   padding: .5rem 1rem;
 }
@@ -122,7 +138,8 @@ h3 {
   font-weight: 650;
 }
 
-.button:hover {
+.button:active,
+.back-to-top:active {
   background: #173c2c;
 }
 
@@ -231,7 +248,7 @@ main {
   position: fixed;
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
-  z-index: 1;
+  z-index: 2;
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid var(--accent);
@@ -253,10 +270,6 @@ main {
   border: solid currentColor;
   border-width: 2px 0 0 2px;
   transform: translateY(2px) rotate(45deg);
-}
-
-.back-to-top:hover {
-  background: #173c2c;
 }
 
 .back-to-top:focus-visible {

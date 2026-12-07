@@ -26,8 +26,14 @@
   }
 
   .about-portrait {
-    width: min(100%, 19rem);
-    justify-self: center;
+    display: grid;
+    justify-items: center;
+    justify-self: stretch;
+
+  }
+
+  .about-portrait .portrait {
+    width: min(74%, 16rem);
   }
 }
 
@@ -58,16 +64,14 @@
 
   .about-heading h1 {
     margin-bottom: 0;
+    text-align: center;
   }
 }
 
 @media (max-width: 740px) {
-  .about-heading, .about-summary {
-    text-align: center;
-  }
-
   .about-summary .lead {
-    margin-inline: auto;
+    max-width: none;
+    margin-inline: 0;
   }
 }
 
@@ -93,4 +97,53 @@
   color: #465b50;
   font-size: .9rem;
   margin: 0 0 .85rem;
+}
+
+.about-banner {
+  --about-graphic: radial-gradient(ellipse at 94% 86%, #d1e1d1 0%, transparent 57%),
+    radial-gradient(ellipse at 89% 0%, #e7d9be 0%, transparent 56%), #f7f0e5;
+  background: var(--about-graphic);
+}
+
+@media (width > 740px) {
+  section[aria-labelledby="qualifications-title"],
+  section[aria-labelledby="languages-title"] {
+    background: transparent;
+  }
+
+  section[aria-labelledby="interests-title"] {
+    background: #f0eee5;
+  }
+}
+
+@media (max-width: 740px) {
+  .about-banner { background: none; }
+
+  .about-intro {
+    padding-top: 0;
+  }
+
+  .about-intro::before {
+    content: '';
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: stretch;
+    margin-inline: -1rem;
+    background: var(--about-graphic);
+  }
+
+  .about-heading {
+    grid-area: 1 / 1;
+    position: relative;
+    padding-top: 2rem;
+  }
+
+  .about-portrait {
+    grid-area: 2 / 1;
+    position: relative;
+  }
+
+  .about-summary {
+    grid-area: 3 / 1;
+    padding-top: .25rem;
+  }
 }

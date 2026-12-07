@@ -12,8 +12,8 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  {{> header pageTitle="Contact" contact=true }}
-  <main id="main" class="inner-page">
+  {{> header contact=true }}
+  <main id="main" tabindex="-1" class="inner-page">
     <section class="contact" aria-labelledby="contact-title">
       <div class="wrap section">
         <h1 id="contact-title">Get in touch</h1>
@@ -22,79 +22,58 @@
           <h2 class="contact-section-header">Direct Contact</h2>
           <div class="contact-grid">
               <div class="contact-card contact-card--with-action">
-                  <a href="mailto:rahulguptamps@gmail.com" class="contact-card__link">
-                      <i class="fas fa-envelope-open-text contact-card__icon" aria-hidden="true"></i>
+                  <a href="mailto:rahul.gupta@education.wa.edu.au" class="contact-card__link">
+                      {{> contact-icon-envelope-open-text }}
                       <div class="contact-card__info">
-                          <span>rahulguptamps@gmail.com</span>
-                          <small>Send an Email</small>
+                          <span>rahul.gupta@education.wa.edu.au</span>
+                          <small>Work Email</small>
                       </div>
                   </a>
-                  <button class="copy-button" data-copy="rahulguptamps@gmail.com" aria-label="Copy Email" title="Copy Email" hidden>
-                      <i class="fas fa-copy" aria-hidden="true"></i>
+                  <button class="copy-button" data-copy="rahul.gupta@education.wa.edu.au" aria-label="Copy Work Email" title="Copy Work Email" hidden>
+                      {{> contact-icon-copy }} {{> contact-icon-check }}
+                  </button>
+              </div>
+              <div class="contact-card contact-card--with-action">
+                  <a href="mailto:rahulguptamps@gmail.com" class="contact-card__link">
+                      {{> contact-icon-envelope-open-text }}
+                      <div class="contact-card__info">
+                          <span>rahulguptamps@gmail.com</span>
+                          <small>Personal Email</small>
+                      </div>
+                  </a>
+                  <button class="copy-button" data-copy="rahulguptamps@gmail.com" aria-label="Copy Personal Email" title="Copy Personal Email" hidden>
+                      {{> contact-icon-copy }} {{> contact-icon-check }}
                   </button>
               </div>
               <div class="contact-card contact-card--with-action">
                   <a href="tel:+61466564251" class="contact-card__link">
-                      <i class="fas fa-phone-alt contact-card__icon" aria-hidden="true"></i>
+                      {{> contact-icon-phone-alt }}
                       <div class="contact-card__info">
                           <span>+61 466 564 251</span>
                           <small>Call or Message</small>
                       </div>
                   </a>
                   <button class="copy-button" data-copy="+61466564251" aria-label="Copy Phone Number" title="Copy Phone Number" hidden>
-                      <i class="fas fa-copy" aria-hidden="true"></i>
+                      {{> contact-icon-copy }} {{> contact-icon-check }}
                   </button>
               </div>
           </div>
           <h2 class="contact-section-header">Profiles</h2>
           <div class="contact-grid contact-grid--social">
               <a href="https://www.linkedin.com/in/irahulgupta" target="_blank" rel="noopener noreferrer" class="contact-card contact-card--linkedin">
-                  <i class="fab fa-linkedin contact-card__icon" aria-hidden="true"></i>
+                  {{> contact-icon-linkedin }}
                   <div class="contact-card__info">
                       <span>LinkedIn</span>
                       <small>Professional Profile</small>
                   </div>
               </a>
               <a href="https://github.com/rahulgupta-01" target="_blank" rel="noopener noreferrer" class="contact-card contact-card--github">
-                  <i class="fab fa-github contact-card__icon" aria-hidden="true"></i>
+                  {{> contact-icon-github }}
                   <div class="contact-card__info">
                       <span>GitHub</span>
                       <small>Code & Projects</small>
                   </div>
               </a>
-              <a href="https://www.instagram.com/the.rahul.gupta/" target="_blank" rel="noopener noreferrer" class="contact-card contact-card--instagram">
-                  <i class="fab fa-instagram contact-card__icon" aria-hidden="true"></i>
-                  <div class="contact-card__info">
-                      <span>Instagram</span>
-                      <small>Social Profile</small>
-                  </div>
-              </a>
-              <a href="https://www.facebook.com/Am.Rahul.Gupta" target="_blank" rel="noopener noreferrer" class="contact-card contact-card--facebook">
-                  <i class="fab fa-facebook contact-card__icon" aria-hidden="true"></i>
-                  <div class="contact-card__info">
-                      <span>Facebook</span>
-                      <small>Social Profile</small>
-                  </div>
-              </a>
-              <a href="https://x.com/RahulGupta_01" target="_blank" rel="noopener noreferrer" class="contact-card">
-                  <i class="fab fa-x-twitter contact-card__icon" aria-hidden="true"></i>
-                  <div class="contact-card__info">
-                      <span>X (Twitter)</span>
-                      <small>Social Profile</small>
-                  </div>
-              </a>
-              <div class="contact-card contact-card--with-action">
-                  <a href="https://www.snapchat.com/add/snapsbyrahul" class="contact-card__link">
-                      <i class="fab fa-snapchat contact-card__icon" aria-hidden="true"></i>
-                      <div class="contact-card__info">
-                          <span>snapsbyrahul</span>
-                          <small>Social Profile</small>
-                      </div>
-                  </a>
-                  <button class="copy-button" data-copy="snapsbyrahul" aria-label="Copy Snapchat Username" title="Copy Snapchat Username" hidden>
-                      <i class="fas fa-copy" aria-hidden="true"></i>
-                  </button>
-              </div>
           </div>
         </div>
         <p id="copy-status" class="visually-hidden" role="status"></p>
@@ -102,7 +81,6 @@
     </section>
   </main>
   {{> footer }}
-  <script type="module" src="/js/contact-copy.js"></script>
   <script type="module" src="/js/navigation.js"></script>
 </body>
 </html>

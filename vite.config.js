@@ -7,6 +7,7 @@ const pages = ['index', 'about', 'experience', 'classroom', 'contact'];
 
 export default {
   root: source,
+  cacheDir: resolve(source, '../.vite-cache'),
   plugins: [handlebars({ partialDirectory: resolve(source, '_partials') })],
   build: {
     outDir: '../dist',
