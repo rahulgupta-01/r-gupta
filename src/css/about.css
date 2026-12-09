@@ -147,3 +147,38 @@
     padding-top: .25rem;
   }
 }
+
+.philosophy { display: grid; grid-template-columns: 3fr 2fr; align-items: center; gap: 2rem; }
+.philosophy figure { margin: 0; text-align: center; }
+.philosophy img { display: block; width: min(100%, 18rem); height: auto; margin: 0 auto .6rem; }
+@media (max-width: 740px) {
+  .philosophy { grid-template-columns: 1fr; gap: .75rem; }
+}
+
+.poster-dialog {
+  width: fit-content;
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: .5rem;
+  border: 0;
+  border-radius: .5rem;
+  background: #fbf9f3;
+}
+.poster-dialog::backdrop { background: rgb(10 26 20 / 78%); }
+.poster-dialog form { display: flex; justify-content: flex-end; }
+.poster-dialog button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 2rem;
+  cursor: pointer;
+}
+.poster-dialog button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.philosophy .poster-dialog img {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(96dvh - 44px - 1rem);
+  margin: 0 auto;
+}

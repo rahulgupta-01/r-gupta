@@ -185,3 +185,12 @@ function prefetchLink(event) {
 
 document.addEventListener('pointerover', prefetchLink);
 document.addEventListener('focusin', prefetchLink);
+
+document.addEventListener('click', event => {
+  const trigger = event.target.closest('[data-open-poster]');
+  if (!trigger || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const dialog = document.querySelector('.poster-dialog');
+  if (!dialog?.showModal) return;
+  event.preventDefault();
+  dialog.showModal();
+});
