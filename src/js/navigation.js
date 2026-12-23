@@ -129,7 +129,7 @@ async function navigate(url, push) {
     document.querySelector('#main').replaceWith(main);
     document.title = page.title;
     // Keep head metadata in sync when only the main content is replaced.
-    for (const selector of ['link[rel="canonical"]', 'meta[name="description"]', '#site-identity']) {
+    for (const selector of ['link[rel="canonical"]', 'meta[name="description"]', 'meta[property="og:url"]', '#site-identity']) {
       const current = document.head.querySelector(selector);
       const incoming = page.head.querySelector(selector);
       if (!incoming) current?.remove();
