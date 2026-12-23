@@ -128,6 +128,14 @@ async function navigate(url, push) {
     contact?.initializeContactCopy(main);
     document.querySelector('#main').replaceWith(main);
     document.title = page.title;
+    // Keep head metadata in sync when only the main content is replaced.
+    for (const selector of ['link[rel="canonical"]', 'meta[name="description"]', '#site-identity']) {
+      const current = document.head.querySelector(selector);
+      const incoming = page.head.querySelector(selector);
+      if (!incoming) current?.remove();
+      else if (current) current.replaceWith(document.importNode(incoming, true));
+      else document.head.append(document.importNode(incoming, true));
+    }
     currentPath = url.pathname;
     for (const link of pageLinks) {
       if (new URL(link.href).pathname === currentPath) link.setAttribute('aria-current', 'page');

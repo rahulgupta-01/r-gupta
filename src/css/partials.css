@@ -66,6 +66,23 @@
   margin: 0;
 }
 
+.footer-acknowledgement {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #ffffff4d;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.footer-acknowledgement p {
+  max-width: 88ch;
+  margin-inline: auto;
+}
+
+.footer-acknowledgement p + p {
+  margin-top: .75rem;
+}
+
 .footer-name {
   font-size: 1.15rem;
   font-weight: 700;

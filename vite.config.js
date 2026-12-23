@@ -25,6 +25,7 @@ export default {
     rollupOptions: {
       output: {
         assetFileNames(asset) {
+          if (asset.names.includes('favicon.ico')) return 'favicon.ico';
           if (asset.names.includes('rahul-gupta-teaching-philosophy.png')) {
             return 'images/my_teaching_philosophy/[name][extname]';
           }
